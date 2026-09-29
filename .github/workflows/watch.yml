@@ -54,6 +54,11 @@ jobs:
           if [ -s report.md ]; then
             subject=$(head -n1 report.md | sed 's/^SUBJECT:[[:space:]]*//')
             body=$(tail -n +2 report.md)
+            # 새 소식 없고 할 일도 없으면 메일 안 보냄
+            case "$subject" in
+              *"할 일 있음"*) ;;
+              *"새 소식 없음"*) echo "새 소식 없음 → 메일 안 보냄"; exit 0 ;;
+            esac
           else
             subject="[Claude 알림] $TODAY 실행 실패"
             body="조사 결과 파일 없음. 실행 기록 확인 필요."
